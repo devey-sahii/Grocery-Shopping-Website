@@ -3,186 +3,476 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Elora - Good food, good mood</title>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <meta name="description" content="Elora — Fresh groceries, fruits, vegetables, dairy, and daily essentials delivered in minutes across Kolkata.">
+  <title>Elora — Fresh Groceries Delivered in Minutes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,600;9..40,700;9..40,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="page">
 
+  <!-- Announcement Bar -->
   <div class="topbar">
-    <span>🌿 Free delivery on orders above ₹499 <i>• Freshness guaranteed!</i></span>
-    <span class="links"><button class="soon">Track Order</button><button class="soon">Help</button><button class="soon">Login / Sign Up</button></span>
+    <span>Free express delivery on orders above ₹499 <i>• Freshness guaranteed</i></span>
+    <span class="links">
+      <button type="button" data-modal="trackModal">Track Order</button>
+      <button type="button" data-modal="helpModal">Help &amp; FAQs</button>
+      <button type="button" data-modal="authModal">Login / Sign Up</button>
+    </span>
   </div>
 
+  <!-- Sticky Header -->
   <header class="top">
-    <a href="#home" class="logo">🌿 Elora</a>
-    <nav id="nav">
-      <a href="#home" class="current">Home</a>
-      <a href="#shop">Shop</a>
-      <div class="drop">
-        <a href="#categories">Categories ▾</a>
+    <a href="#home" class="logo" aria-label="Elora Home">
+      <svg class="logo-mark" viewBox="0 0 28 28" width="26" height="26" aria-hidden="true">
+        <rect width="28" height="28" rx="8" fill="#3b6b32"/>
+        <path d="M8 18c0-6 5-10 12-10-1 7-5 11-12 10Z" fill="#d6e5c6"/>
+        <path d="M8 18c3-3 6-5 10-7" stroke="#3b6b32" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span>Elora</span>
+    </a>
+
+    <button type="button" class="loc-pill" id="locBtn" aria-label="Change delivery location">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+        <path d="M10 2a6 6 0 0 0-6 6c0 4.2 6 10 6 10s6-5.8 6-10a6 6 0 0 0-6-6Zm0 8.2A2.2 2.2 0 1 1 10 5.8a2.2 2.2 0 0 1 0 4.4Z" fill="currentColor"/>
+      </svg>
+      <span>
+        <strong>Delivery in 12 mins</strong>
+        <small id="locLabel">Kolkata, 700001 ▾</small>
+      </span>
+    </button>
+
+    <div class="search-wrap">
+      <svg class="search-ico" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="m13 13 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input type="search" id="search" placeholder="Search apples, milk, atta, snacks..." aria-label="Search products">
+      <button type="button" id="clearSearch" class="clear-search" aria-label="Clear search" hidden>&times;</button>
+    </div>
+
+    <nav id="nav" aria-label="Main navigation">
+      <a href="#home" class="current" data-nav="home">Home</a>
+      <a href="#shop" data-nav="shop">Shop</a>
+      <div class="drop" id="catDrop">
+        <button type="button" class="drop-toggle" aria-expanded="false" aria-haspopup="true">Categories ▾</button>
         <div class="menu">
-          <a href="#shop" data-cat="fruit">Fruits</a>
-          <a href="#shop" data-cat="veg">Vegetables</a>
-          <a href="#shop" data-cat="dairy">Dairy &amp; Eggs</a>
-          <a href="#shop" data-cat="pantry">Pantry</a>
-          <a href="#shop" data-cat="bakery">Bakery</a>
-          <a href="#shop" data-cat="snack">Snacks</a>
+          <a href="category.html?cat=produce">Vegetables &amp; Fruits</a>
+          <a href="category.html?cat=fruit">Fruits</a>
+          <a href="category.html?cat=veg">Vegetables</a>
+          <a href="category.html?cat=dairy">Dairy &amp; Eggs</a>
+          <a href="category.html?cat=bakery">Bakery</a>
+          <a href="category.html?cat=snack">Snacks</a>
+          <a href="category.html?cat=drink">Beverages</a>
+          <a href="category.html?cat=pantry">Pantry</a>
+          <a href="category.html?cat=spice">Spices &amp; Oils</a>
+          <a href="category.html?cat=frozen">Frozen</a>
+          <a href="category.html?cat=home">Household</a>
+          <a href="category.html?cat=care">Personal Care</a>
+          <a href="category.html?cat=baby">Baby Care</a>
         </div>
       </div>
-      <a href="#offers">Offers</a>
-      <a href="#about">About</a>
+      <a href="#offers" data-nav="offers">Offers</a>
+      <button type="button" class="nav-saved" id="savedBtn" data-nav="saved">Saved <b id="savedCount">0</b></button>
+      <a href="#about" data-nav="about">About</a>
     </nav>
-    <input type="search" id="search" placeholder="Search fresh products..." aria-label="Search products">
-    <button id="cartBtn" class="cart" aria-label="Open basket">🛒<b id="count">0</b></button>
-    <button id="menuBtn" class="menu-btn" aria-label="Open menu">☰</button>
+
+    <button type="button" id="cartBtn" class="cart" aria-label="Open basket">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M6 7h12l-1 13H7L6 7Zm3 0V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <span class="cart-meta">
+        <b id="count">0</b>
+        <small id="headerTotal">₹0</small>
+      </span>
+    </button>
+    <button type="button" id="menuBtn" class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
   </header>
 
-  <section class="hero" id="home">
-    <div class="hero-text">
-      <p class="tag">🍃 Fresh &amp; Healthy</p>
-      <h1>Good Food.<br><em>Good Mood.</em></h1>
-      <p>Your favourite groceries,<br>now just a click away!</p>
-      <a href="#shop" class="btn">Shop Fresh →</a>
-    </div>
-
-    <div class="hero-art">
-      <svg viewBox="0 0 420 330" role="img" aria-label="A shopping bag full of vegetables and fruit">
-        <path class="blob" d="M60 250C0 180 90 120 150 130S230 10 320 30s90 120 70 200-260 90-330 20Z" fill="#c5dcae"/>
-        <g class="sway">
-          <use href="#greens" x="85" y="30" width="135" height="135"/>
-          <use href="#broccoli" x="250" y="45" width="115" height="115"/>
-          <use href="#carrot" x="205" y="30" width="105" height="105"/>
-          <use href="#apple" x="155" y="65" width="95" height="95"/>
-        </g>
-        <path d="M128 130H336L354 308Q232 324 112 308Z" fill="url(#cloth)"/>
-        <path d="M128 130H336l2 14H127Z" fill="#dfc093"/>
-        <text x="232" y="240" text-anchor="middle" font-size="34" font-weight="800" fill="#2e5a2c">Elora</text>
-        <text x="232" y="200" text-anchor="middle" font-size="34">🌿</text>
-        <use href="#tomato" x="40" y="220" width="100" height="100"/>
-        <use href="#lemon" x="108" y="240" width="90" height="90"/>
-      </svg>
-      <div class="badge">Up to<b>27%</b>OFF</div>
-    </div>
-  </section>
-
-  <section class="perks">
-    <div><span>🚚</span>Free Delivery<br>Across Kolkata</div>
-    <div><span>🍃</span>Fresh &amp; Organic<br>Products</div>
-    <div><span>🛡️</span>Secure Payments</div>
-    <div><span>🎧</span>24/7 Support</div>
-  </section>
-
-  <section id="categories">
-    <div class="head"><h2>Shop by Category 🌿</h2><a href="#shop" data-cat="all">View All →</a></div>
-    <div class="cats" id="cats">
-      <button data-cat="fruit"><svg><use href="#apple"/></svg>Fruits</button>
-      <button data-cat="veg"><svg><use href="#broccoli"/></svg>Vegetables</button>
-      <button data-cat="dairy"><svg><use href="#milk"/></svg>Dairy &amp; Eggs</button>
-      <button data-cat="snack"><svg><use href="#jar"/></svg>Snacks</button>
-      <button data-cat="drink"><svg><use href="#juice"/></svg>Beverages</button>
-      <button data-cat="pantry"><svg><use href="#bag"/></svg>Pantry</button>
-      <button data-cat="home"><svg><use href="#detergent"/></svg>Household</button>
-      <button data-cat="care"><svg><use href="#pump"/></svg>Personal Care</button>
-      <button data-cat="bakery"><span>🥐</span>Bakery</button>
-      <button data-cat="spice"><span>🌶️</span>Spices &amp; Oils</button>
-      <button data-cat="frozen"><span>🍨</span>Frozen</button>
-      <button data-cat="baby"><span>🍼</span>Baby Care</button>
-    </div>
-  </section>
-
-  <section id="offers">
-    <div class="head"><h2>🔥 Today's Best Deals</h2><small>Swipe to see more →</small></div>
-    <div class="deals" id="deals"></div>
-  </section>
-
-  <section class="banners">
-    <button data-cat="fruit"><span>🍉</span><b>Fruit Basket</b>Sweet, juicy and in stock<em>Shop fruits →</em></button>
-    <button data-cat="bakery"><span>🥐</span><b>Breakfast Corner</b>Breads, muffins and more<em>Shop bakery →</em></button>
-    <button data-cat="home"><span>🧽</span><b>Home Essentials</b>Keep the house sparkling<em>Shop household →</em></button>
-  </section>
-
-  <section id="shop">
-    <div class="head">
-      <h2 id="title">All Products</h2>
-      <div class="tools">
-        <small id="found"></small>
-        <select id="sort" aria-label="Sort products">
-          <option value="">Popular</option>
-          <option value="low">Price: low to high</option>
-          <option value="high">Price: high to low</option>
-          <option value="off">Biggest discount</option>
-        </select>
-        <button data-cat="all">Show all</button>
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <p class="tag">12-Min Express Delivery • Fresh &amp; Handpicked</p>
+        <h1>Good Food.<br><em>Good Mood.</em></h1>
+        <p class="hero-sub">Farm-fresh produce, dairy, pantry staples, and daily essentials delivered right to your doorstep.</p>
+        <div class="hero-actions">
+          <a href="#shop" class="btn">Shop Fresh →</a>
+          <a href="#offers" class="btn btn-ghost">Today's Deals</a>
+        </div>
+        <div class="hero-trust">
+          <span>80+ Daily Essentials</span>
+          <span>•</span>
+          <span>No Minimum Order</span>
+          <span>•</span>
+          <span>Use code <b>ELORA10</b></span>
+        </div>
       </div>
-    </div>
-    <div class="grid" id="grid"></div>
-    <p id="empty" hidden>Nothing by that name yet. Try another word?</p>
-    <button class="btn" id="more">Load more</button>
-  </section>
 
-  <section class="how">
-    <div class="head"><h2>How Elora works 🛵</h2></div>
-    <ol>
-      <li><span>🛒</span><b>Fill your cart</b>Pick from twelve aisles.</li>
-      <li><span>🕒</span><b>Choose a slot</b>Morning or evening, you decide.</li>
-      <li><span>📦</span><b>We pack it fresh</b>Fruit and veg are checked by hand.</li>
-      <li><span>🏠</span><b>Pay at the door</b>Cash or UPI, whatever suits you.</li>
-    </ol>
-  </section>
+      <div class="hero-art">
+        <img src="images/hero-grocery.jpg" alt="Fresh organic vegetables, fruits, and artisan bread in a canvas tote" class="hero-photo">
+        <div class="badge">
+          <small>UP TO</small>
+          <b>27%</b>
+          <span>OFF TODAY</span>
+        </div>
+      </div>
+    </section>
 
-  <section class="news">
-    <div><h2>Get weekend offers 💌</h2><p>One short email every Friday.</p></div>
-    <form id="newsletter"><input type="email" placeholder="Your email" aria-label="Your email" required><button class="btn">Sign me up</button></form>
-  </section>
+    <!-- Perks Strip -->
+    <section class="perks" aria-label="Store benefits">
+      <div>
+        <span class="perk-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 7h11v8H3V7Zm11 2h4l3 3v3h-7V9Zm-8 8a2 2 0 1 0 4 0m9 0a2 2 0 1 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span><strong>Express Delivery</strong><small>Across Kolkata in 12 mins</small></span>
+      </div>
+      <div>
+        <span class="perk-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 19c0-8 6-14 14-14-1 8-6 14-14 14Zm0 0 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span><strong>Fresh &amp; Handpicked</strong><small>Quality checked daily</small></span>
+      </div>
+      <div>
+        <span class="perk-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3Zm-2.5 9 1.8 1.8 3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span><strong>Secure Checkout</strong><small>UPI, Cards &amp; Cash on Delivery</small></span>
+      </div>
+      <div>
+        <span class="perk-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 13a8 8 0 0 1 16 0v4a2 2 0 0 1-2 2h-2v-6h4m-16 0v4a2 2 0 0 0 2 2h2v-6H4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span><strong>24/7 Support</strong><small>Instant order assistance</small></span>
+      </div>
+    </section>
 
+    <!-- Shop by Category -->
+    <section id="categories">
+      <div class="head">
+        <h2>Shop by Category</h2>
+        <a href="#shop" data-cat="all">View All 12 Aisles →</a>
+      </div>
+      <div class="cats" id="cats">
+        <button type="button" data-cat="fruit"><img src="images/products/fruit-shimla-apple.jpg" alt="" loading="lazy"><span>Fruits</span></button>
+        <button type="button" data-cat="veg"><img src="images/products/veg-broccoli.jpg" alt="" loading="lazy"><span>Vegetables</span></button>
+        <button type="button" data-cat="dairy"><img src="images/products/dairy-toned-milk.jpg" alt="" loading="lazy"><span>Dairy &amp; Eggs</span></button>
+        <button type="button" data-cat="bakery"><img src="images/products/bakery-butter-croissant.jpg" alt="" loading="lazy"><span>Bakery</span></button>
+        <button type="button" data-cat="snack"><img src="images/products/snack-potato-chips.jpg" alt="" loading="lazy"><span>Snacks</span></button>
+        <button type="button" data-cat="drink"><img src="images/products/drink-orange-juice.jpg" alt="" loading="lazy"><span>Beverages</span></button>
+        <button type="button" data-cat="pantry"><img src="images/products/pantry-basmati-rice.jpg" alt="" loading="lazy"><span>Pantry</span></button>
+        <button type="button" data-cat="spice"><img src="images/products/spice-turmeric-powder.jpg" alt="" loading="lazy"><span>Spices &amp; Oils</span></button>
+        <button type="button" data-cat="frozen"><img src="images/products/frozen-vanilla-ice-cream.jpg" alt="" loading="lazy"><span>Frozen</span></button>
+        <button type="button" data-cat="home"><img src="images/products/home-liquid-detergent.jpg" alt="" loading="lazy"><span>Household</span></button>
+        <button type="button" data-cat="care"><img src="images/products/care-shampoo.jpg" alt="" loading="lazy"><span>Personal Care</span></button>
+        <button type="button" data-cat="baby"><img src="images/products/baby-baby-lotion.jpg" alt="" loading="lazy"><span>Baby Care</span></button>
+      </div>
+    </section>
+
+    <!-- Today's Best Deals -->
+    <section id="offers">
+      <div class="head">
+        <h2>Today's Best Deals</h2>
+        <small>Top discounts across aisles →</small>
+      </div>
+      <div class="deals" id="deals"></div>
+    </section>
+
+    <!-- Promotional Banners -->
+    <section class="banners" aria-label="Featured collections">
+      <button type="button" data-cat="fruit">
+        <div class="banner-copy">
+          <small>SEASONAL HARVEST</small>
+          <b>Fruit Basket</b>
+          <p>Sweet, juicy and orchard-fresh</p>
+          <em>Shop fruits →</em>
+        </div>
+        <img src="images/products/fruit-watermelon.jpg" alt="" loading="lazy">
+      </button>
+      <button type="button" data-cat="bakery">
+        <div class="banner-copy">
+          <small>MORNING PICKS</small>
+          <b>Breakfast Corner</b>
+          <p>Artisan breads, croissants &amp; muffins</p>
+          <em>Shop bakery →</em>
+        </div>
+        <img src="images/products/bakery-butter-croissant.jpg" alt="" loading="lazy">
+      </button>
+      <button type="button" data-cat="home">
+        <div class="banner-copy">
+          <small>EVERYDAY CARE</small>
+          <b>Home Essentials</b>
+          <p>Keep every corner spotless</p>
+          <em>Shop household →</em>
+        </div>
+        <img src="images/products/home-liquid-detergent.jpg" alt="" loading="lazy">
+      </button>
+    </section>
+
+    <!-- Main Product Catalogue -->
+    <section id="shop">
+      <div class="head">
+        <div>
+          <h2 id="title">All Products</h2>
+          <small id="found"></small>
+        </div>
+        <div class="tools">
+          <select id="sort" aria-label="Sort products">
+            <option value="">Sort: Popular</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="off">Biggest Discount</option>
+          </select>
+          <button type="button" data-cat="all" id="showAllBtn">Show all</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p id="empty" hidden>No matching products found. Try another keyword or clear filters.</p>
+      <button type="button" class="btn" id="more">Load more products</button>
+    </section>
+
+    <!-- How Elora Works -->
+    <section class="how">
+      <div class="head"><h2>How Elora Works</h2></div>
+      <ol>
+        <li>
+          <span class="step-num">01</span>
+          <b>Fill your basket</b>
+          <p>Browse 80+ essentials across twelve curated aisles.</p>
+        </li>
+        <li>
+          <span class="step-num">02</span>
+          <b>Choose delivery slot</b>
+          <p>Express 12-minute drop or scheduled morning/evening slot.</p>
+        </li>
+        <li>
+          <span class="step-num">03</span>
+          <b>Handpicked fresh</b>
+          <p>Every fruit, vegetable, and dairy pack is checked before dispatch.</p>
+        </li>
+        <li>
+          <span class="step-num">04</span>
+          <b>Pay your way</b>
+          <p>Seamless UPI, cards, or cash at your doorstep.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="news">
+      <div>
+        <h2>Get weekend harvest offers</h2>
+        <p>One curated Friday note with fresh arrivals and seasonal savings.</p>
+      </div>
+      <form id="newsletter" novalidate>
+        <input type="email" id="newsEmail" placeholder="Enter your email address" aria-label="Your email" required>
+        <button type="submit" class="btn">Sign me up</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
   <footer id="about">
-    <div><strong>🌿 Elora</strong><p>Your neighbourhood grocery store in Kolkata, now online.</p></div>
-    <div><h4>Shop</h4><button data-cat="fruit">Fruits</button><button data-cat="veg">Vegetables</button><button data-cat="pantry">Pantry</button></div>
-    <div><h4>Help</h4><button class="soon">Track Order</button><button class="soon">Returns</button><button class="soon">FAQs</button></div>
-    <div><h4>Contact:+91 ***** ***** Email:eloraofficial@gmail.com</h4><p><br> Open all week from 7 am to 9 pm </p></div>
-  
+    <div>
+      <strong class="foot-logo">Elora</strong>
+      <p>Your neighbourhood grocery store in Kolkata, delivering fresh produce and daily essentials in minutes.</p>
+    </div>
+    <div>
+      <h4>Popular Aisles</h4>
+      <button type="button" data-cat="fruit">Fruits</button>
+      <button type="button" data-cat="veg">Vegetables</button>
+      <button type="button" data-cat="dairy">Dairy &amp; Eggs</button>
+      <button type="button" data-cat="pantry">Pantry Staples</button>
+    </div>
+    <div>
+      <h4>Customer Care</h4>
+      <button type="button" data-modal="trackModal">Track Order</button>
+      <button type="button" data-modal="helpModal">Returns &amp; Refunds</button>
+      <button type="button" data-modal="helpModal">FAQs</button>
+      <button type="button" data-modal="authModal">Account</button>
+    </div>
+    <div>
+      <h4>Contact Us</h4>
+      <p><a href="tel:+913340001234">+91 33 4000 1234</a></p>
+      <p><a href="mailto:eloraofficial@gmail.com">eloraofficial@gmail.com</a></p>
+      <p>Open daily: 7:00 AM – 10:00 PM</p>
+    </div>
+    <p class="small">&copy; 2026 Elora Fresh Groceries • Frontend Showcase (Phase 1)</p>
   </footer>
 </div>
 
-  <div class="shade" id="shade"></div>
-  <aside class="drawer" aria-label="Your basket">
-    <div class="drawer-head"><h3>Your basket</h3><button id="closeCart" aria-label="Close basket">&times;</button></div>
-    <ul id="items"></ul>
-    <div class="drawer-foot">
-      <p id="note"></p>
-      <p class="total">Total <span id="total">₹0</span></p>
-      <button class="btn" id="checkout">Checkout</button>
+<!-- Cart Slide-Over Drawer -->
+<div class="shade" id="shade"></div>
+<aside class="drawer" aria-label="Your basket">
+  <div class="drawer-head">
+    <div>
+      <h3>Your Basket</h3>
+      <small id="drawerEta">Express 12-min delivery</small>
     </div>
-  </aside>
+    <button type="button" id="closeCart" aria-label="Close basket">&times;</button>
+  </div>
 
-  <div class="toast" id="toast" role="status"></div>
+  <div class="delivery-bar" id="note"></div>
+  <ul id="items"></ul>
 
-  <!-- drawings -->
-  <svg width="0" height="0" style="position:absolute">
-    <defs>
-      <radialGradient id="red" cx=".35" cy=".35" r=".8"><stop stop-color="#ff7b6b"/><stop offset="1" stop-color="#b9202c"/></radialGradient>
-      <radialGradient id="yellow" cx=".35" cy=".35" r=".8"><stop stop-color="#ffe966"/><stop offset="1" stop-color="#efaa0c"/></radialGradient>
-      <radialGradient id="green" cx=".35" cy=".35" r=".8"><stop stop-color="#8fcb5c"/><stop offset="1" stop-color="#35712f"/></radialGradient>
-      <linearGradient id="cloth" x1="0" x2="1"><stop stop-color="#fbe8c8"/><stop offset="1" stop-color="#e8c99b"/></linearGradient>
-    </defs>
-    <symbol id="apple" viewBox="0 0 100 100"><path d="M50 32c16-12 38-2 36 24-2 22-20 40-36 30-16 10-34-8-36-30-2-26 20-36 36-24Z" fill="url(#red)"/><path d="M50 32c-1-10 2-16 8-20" stroke="#7a5230" stroke-width="5" fill="none"/><path d="M55 23c6-10 18-10 24-5-6 10-16 11-24 5Z" fill="url(#green)"/></symbol>
-    <symbol id="tomato" viewBox="0 0 100 100"><ellipse cx="50" cy="57" rx="36" ry="32" fill="url(#red)"/><path d="M50 30 36 22l5 12-14 3 17 6 6-7 8 8 15-8-15-2 6-12Z" fill="#4f9d55"/></symbol>
-    <symbol id="banana" viewBox="0 0 100 100"><path d="M16 26c6 34 36 50 70 40-6 28-40 34-60 18S6 48 9 28Z" fill="url(#yellow)"/><path d="M28 22c6 28 28 42 62 38-10 22-40 22-56 6S18 36 21 24Z" fill="url(#yellow)" stroke="#e3a008"/><path d="M9 29l1-11 12 1-1 8Z" fill="#8a6a2a"/></symbol>
-    <symbol id="lemon" viewBox="0 0 100 100"><path d="M10 56c8-4 12-28 40-28s34 22 40 26c-6 6-14 28-40 28S18 62 10 56Z" fill="url(#yellow)"/></symbol>
-    <symbol id="broccoli" viewBox="0 0 100 100"><path d="M42 56h16l6 34H36Z" fill="#a9c975"/><g fill="url(#green)"><circle cx="28" cy="46" r="20"/><circle cx="72" cy="46" r="20"/><circle cx="50" cy="32" r="24"/><circle cx="50" cy="52" r="18"/></g></symbol>
-    <symbol id="carrot" viewBox="0 0 100 100"><path d="M62 30c12 4 16 14 10 22L18 90c-4 2-8-2-6-6l28-54c6-8 14-4 22 0Z" fill="#fb8a2e"/><path d="M62 33C60 14 68 8 76 8c0 10-2 18-8 24 8-10 18-14 26-10-4 10-14 16-26 16Z" fill="url(#green)"/><path d="M34 52l12 5M25 70l9 4" stroke="#d96b1d" stroke-width="3"/></symbol>
-    <symbol id="greens" viewBox="0 0 100 100"><g fill="url(#green)"><path d="M48 92C10 74 14 36 26 16c24 12 34 44 22 76Z"/><path d="M52 92c-4-34 10-62 32-70 8 28 0 58-32 70Z"/><path d="M50 90C30 62 36 24 52 6c18 22 20 58-2 84Z"/></g><path d="M50 90 52 22M48 90 28 26M52 90l28-58" stroke="#d9f2c8" stroke-width="2" fill="none"/></symbol>
-    <symbol id="milk" viewBox="0 0 100 100"><path d="M28 34 40 16h24l10 18v56H28Z" fill="#fff" stroke="#b7d3e8" stroke-width="2"/><path d="M40 8h24v10H40Z" fill="#4c8fc9"/><path d="M28 50h46v24H28Z" fill="#a9d4f5"/></symbol>
-    <symbol id="cheese" viewBox="0 0 100 100"><path d="M10 50 70 26l20 24Z" fill="#ffe27a"/><path d="M10 50h80v30H10Z" fill="url(#yellow)"/><g fill="#d99a10"><circle cx="30" cy="64" r="6"/><circle cx="62" cy="70" r="5"/><circle cx="76" cy="60" r="3"/></g></symbol>
-    <symbol id="jar" viewBox="0 0 100 100"><rect x="22" y="22" width="56" height="70" rx="14" fill="#f6e3bd"/><rect x="28" y="10" width="44" height="14" rx="4" fill="#a9743d"/><g fill="#c98a3f"><circle cx="38" cy="78" r="9"/><circle cx="58" cy="79" r="9"/><circle cx="48" cy="64" r="9"/><circle cx="67" cy="62" r="8"/><circle cx="33" cy="57" r="8"/><circle cx="54" cy="46" r="8"/></g></symbol>
-    <symbol id="juice" viewBox="0 0 100 100"><path d="M40 18h20v10c12 8 12 14 12 24v36q0 6-6 6H34q-6 0-6-6V52c0-10 0-16 12-24Z" fill="url(#yellow)"/><rect x="38" y="6" width="24" height="12" rx="3" fill="#3f7d3b"/><rect x="28" y="54" width="44" height="22" fill="#ff9f2e"/></symbol>
-    <symbol id="bag" viewBox="0 0 100 100"><path d="M28 24h44l-6 12c14 12 20 52 6 54H28c-14-2-8-42 6-54Z" fill="url(#cloth)" stroke="#c9a36f"/><path d="M33 37h34" stroke="#9c7445" stroke-width="5"/><circle cx="50" cy="64" r="16" fill="#fff6e3"/><path d="M50 74V54m0 8-7-5m7 11 7-5" stroke="#b98a3e" stroke-width="3" fill="none"/></symbol>
-    <symbol id="detergent" viewBox="0 0 100 100"><path d="M26 40c0-14 12-14 16-20h16c16 8 18 18 18 34v34q0 6-6 6H32q-6 0-6-6Z" fill="#7cc3e8"/><rect x="40" y="6" width="20" height="16" rx="4" fill="#2c8c8c"/><ellipse cx="64" cy="48" rx="6" ry="14" fill="#fff0e4"/><rect x="32" y="60" width="38" height="20" rx="6" fill="#fff"/></symbol>
-    <symbol id="pump" viewBox="0 0 100 100"><rect x="28" y="36" width="44" height="58" rx="14" fill="#fff" stroke="#d8c4ac" stroke-width="2"/><path d="M42 36V24h6V14H32V8h30v6h-6v10h6v12Z" fill="#6b4a36"/><rect x="36" y="56" width="28" height="18" rx="4" fill="#f3d9c2"/></symbol>
-  </svg>
+  <div class="drawer-foot">
+    <div class="coupon-box">
+      <div class="coupon-row">
+        <input type="text" id="couponInput" placeholder="Promo code (e.g. ELORA10)" aria-label="Promo code">
+        <button type="button" id="applyCoupon">Apply</button>
+      </div>
+      <div class="coupon-chips">
+        <button type="button" class="chip" data-code="ELORA10">ELORA10 (10% off)</button>
+        <button type="button" class="chip" data-code="FRESH50">FRESH50 (₹50 off ₹299+)</button>
+      </div>
+      <p id="couponMsg" class="coupon-msg"></p>
+    </div>
 
-  <script src="script.js"></script>
+    <div class="bill-rows">
+      <div><span>Item total</span><span id="subtotal">₹0</span></div>
+      <div id="discountRow" hidden><span>Coupon discount</span><span id="discountAmt" class="save-txt">−₹0</span></div>
+      <div><span>Delivery fee</span><span id="deliveryFee">₹0</span></div>
+    </div>
+
+    <p class="total"><span>Grand Total</span><span id="total">₹0</span></p>
+    <p id="savingsNote" class="savings-pill" hidden></p>
+    <button type="button" class="btn" id="checkout">Proceed to Checkout</button>
+  </div>
+</aside>
+
+<!-- Product Detail Modal -->
+<div class="modal-backdrop" id="productModal" hidden>
+  <div class="modal-card modal-product" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close product details">&times;</button>
+    <div class="pm-layout">
+      <div class="pm-media">
+        <span class="off" id="pmOff"></span>
+        <img id="pmImg" src="images/fallback.svg" alt="">
+      </div>
+      <div class="pm-info">
+        <span class="pm-brand" id="pmBrand"></span>
+        <h3 id="pmTitle"></h3>
+        <p class="pm-meta" id="pmMeta"></p>
+        <div class="pm-price">
+          <strong id="pmPrice"></strong>
+          <s id="pmOld"></s>
+          <span class="eta-pill">12 MINS</span>
+        </div>
+        <ul class="pm-highlights">
+          <li>Handpicked &amp; quality checked before dispatch</li>
+          <li>Hygienically packed in temperature-safe bags</li>
+          <li>Instant replacement guarantee on fresh items</li>
+        </ul>
+        <div class="pm-actions" id="pmActions"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Checkout Demo Modal -->
+<div class="modal-backdrop" id="checkoutModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close checkout">&times;</button>
+    <h3 id="coTitle">Checkout Preview</h3>
+    <p class="demo-notice">Frontend demonstration only — real order creation and payments will connect in Phase 2.</p>
+    <form id="checkoutForm" class="modal-form">
+      <label>Full Name <input type="text" id="coName" required placeholder="e.g. Ananya Sen"></label>
+      <label>Delivery Address <input type="text" id="coAddress" required placeholder="Flat, Street, Locality (Kolkata)"></label>
+      <div class="form-grid">
+        <label>Delivery Slot
+          <select id="coSlot">
+            <option value="Express (12 mins)">Express (12 mins)</option>
+            <option value="Morning (7 AM – 10 AM)">Morning (7 AM – 10 AM)</option>
+            <option value="Evening (5 PM – 8 PM)">Evening (5 PM – 8 PM)</option>
+          </select>
+        </label>
+        <label>Payment Method
+          <select id="coPay">
+            <option value="UPI">UPI (GPay / PhonePe)</option>
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="Card">Debit / Credit Card</option>
+          </select>
+        </label>
+      </div>
+      <div class="co-summary" id="coSummary"></div>
+      <button type="submit" class="btn">Confirm Demo Order</button>
+    </form>
+  </div>
+</div>
+
+<!-- Location Selector Modal -->
+<div class="modal-backdrop" id="locModal" hidden>
+  <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="locTitle">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close location selector">&times;</button>
+    <h3 id="locTitle">Select Delivery Location</h3>
+    <p class="modal-sub">Choose a Kolkata area for 12-minute express delivery.</p>
+    <form id="locForm" class="modal-form">
+      <label>Area / Pincode
+        <select id="locSelect">
+          <option value="Kolkata, 700001">Park Street, Kolkata (700001)</option>
+          <option value="Salt Lake, 700091">Salt Lake Sector V (700091)</option>
+          <option value="Ballygunge, 700019">Ballygunge (700019)</option>
+          <option value="New Town, 700156">New Town Action Area I (700156)</option>
+          <option value="Howrah, 711101">Howrah Maidan (711101)</option>
+        </select>
+      </label>
+      <button type="submit" class="btn">Save Location</button>
+    </form>
+  </div>
+</div>
+
+<!-- Account UI Preview Modal -->
+<div class="modal-backdrop" id="authModal" hidden>
+  <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close account modal">&times;</button>
+    <h3 id="authTitle">Account Sign In</h3>
+    <p class="demo-notice">UI Preview Only — authentication &amp; profiles will be powered by Node.js + PostgreSQL in Phase 2.</p>
+    <form id="authForm" class="modal-form">
+      <label>Mobile Number or Email <input type="text" required placeholder="+91 98*** ***** or email"></label>
+      <label>Password <input type="password" required placeholder="••••••••"></label>
+      <button type="submit" class="btn">Preview Sign In</button>
+    </form>
+  </div>
+</div>
+
+<!-- Track Order Preview Modal -->
+<div class="modal-backdrop" id="trackModal" hidden>
+  <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="trackTitle">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close order tracker">&times;</button>
+    <h3 id="trackTitle">Track Your Order</h3>
+    <p class="demo-notice">UI Preview Only — live order tracking will connect to the backend API in Phase 2.</p>
+    <div id="lastOrderBox" class="track-box"></div>
+  </div>
+</div>
+
+<!-- Help & FAQs Modal -->
+<div class="modal-backdrop" id="helpModal" hidden>
+  <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close help">&times;</button>
+    <h3 id="helpTitle">Help &amp; FAQs</h3>
+    <div class="faq-list">
+      <details open>
+        <summary>How fast is delivery?</summary>
+        <p>Express orders across Kolkata are delivered in 12–15 minutes from your nearest Elora dark store.</p>
+      </details>
+      <details>
+        <summary>What is the free delivery threshold?</summary>
+        <p>Orders of ₹499 or more qualify for free delivery. Smaller orders carry a ₹25 delivery fee.</p>
+      </details>
+      <details>
+        <summary>Which promo codes work right now?</summary>
+        <p>Try <b>ELORA10</b> for 10% off (up to ₹100) or <b>FRESH50</b> for ₹50 off orders ₹299+.</p>
+      </details>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="api.js"></script>
+<script src="store.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

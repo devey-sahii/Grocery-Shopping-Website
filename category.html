@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse fresh groceries by category on Elora — delivered in 12 minutes across Kolkata.">
+  <title>Shop by Category — Elora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,600;9..40,700;9..40,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="cat-page">
+<div class="page">
+
+  <!-- Announcement Bar -->
+  <div class="topbar">
+    <span>Free express delivery on orders above ₹499 <i>• Freshness guaranteed</i></span>
+    <span class="links">
+      <button type="button" data-modal="trackModal">Track Order</button>
+      <button type="button" data-modal="helpModal">Help &amp; FAQs</button>
+      <button type="button" data-modal="authModal">Login / Sign Up</button>
+    </span>
+  </div>
+
+  <!-- Full-Width Sticky Header -->
+  <header class="top cat-top">
+    <a href="index.html" class="logo" aria-label="Elora Home">
+      <svg class="logo-mark" viewBox="0 0 28 28" width="26" height="26" aria-hidden="true">
+        <rect width="28" height="28" rx="8" fill="#3b6b32"/>
+        <path d="M8 18c0-6 5-10 12-10-1 7-5 11-12 10Z" fill="#d6e5c6"/>
+        <path d="M8 18c3-3 6-5 10-7" stroke="#3b6b32" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span>Elora</span>
+    </a>
+
+    <button type="button" class="loc-pill" id="locBtn" aria-label="Change delivery location">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+        <path d="M10 2a6 6 0 0 0-6 6c0 4.2 6 10 6 10s6-5.8 6-10a6 6 0 0 0-6-6Zm0 8.2A2.2 2.2 0 1 1 10 5.8a2.2 2.2 0 0 1 0 4.4Z" fill="currentColor"/>
+      </svg>
+      <span>
+        <strong>Delivery in 12 mins</strong>
+        <small id="locLabel">Kolkata, 700001 ▾</small>
+      </span>
+    </button>
+
+    <div class="search-wrap cat-search-wrap">
+      <svg class="search-ico" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="m13 13 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input type="search" id="search" placeholder="Search apples, milk, atta, snacks..." aria-label="Search products in category">
+      <button type="button" id="clearSearch" class="clear-search" aria-label="Clear search" hidden>&times;</button>
+    </div>
+
+    <nav id="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <div class="drop" id="catDrop">
+        <button type="button" class="drop-toggle current" aria-expanded="false" aria-haspopup="true">Categories ▾</button>
+        <div class="menu">
+          <a href="category.html?cat=produce" data-aisle="produce">Vegetables &amp; Fruits</a>
+          <a href="category.html?cat=dairy" data-aisle="dairy">Dairy &amp; Eggs</a>
+          <a href="category.html?cat=bakery" data-aisle="bakery">Bakery</a>
+          <a href="category.html?cat=snack" data-aisle="snack">Snacks</a>
+          <a href="category.html?cat=drink" data-aisle="drink">Beverages</a>
+          <a href="category.html?cat=pantry" data-aisle="pantry">Pantry</a>
+          <a href="category.html?cat=spice" data-aisle="spice">Spices &amp; Oils</a>
+          <a href="category.html?cat=frozen" data-aisle="frozen">Frozen</a>
+          <a href="category.html?cat=home" data-aisle="home">Household</a>
+          <a href="category.html?cat=care" data-aisle="care">Personal Care</a>
+          <a href="category.html?cat=baby" data-aisle="baby">Baby Care</a>
+        </div>
+      </div>
+      <button type="button" class="nav-saved" id="savedBtn">Saved <b id="savedCount">0</b></button>
+      <button type="button" class="header-login" data-modal="authModal">Login</button>
+    </nav>
+
+    <button type="button" id="cartBtn" class="cart" aria-label="Open basket">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M6 7h12l-1 13H7L6 7Zm3 0V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <span class="cart-meta">
+        <b id="count">0</b>
+        <small id="headerTotal">₹0</small>
+      </span>
+    </button>
+    <button type="button" id="menuBtn" class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <!-- Quick Aisle Strip -->
+    <nav class="aisle-tabs" id="aisleTabs" aria-label="Grocery aisles"></nav>
+
+    <!-- Main Category Listing Container -->
+    <section class="cat-shell" aria-label="Category products">
+      <div class="cat-headbar">
+        <div class="cat-head-left">
+          <h1 id="catTitle">Vegetables &amp; Fruits</h1>
+          <small id="found"></small>
+        </div>
+        <div class="tools">
+          <select id="sort" aria-label="Sort products">
+            <option value="">Sort: Popular</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="off">Biggest Discount</option>
+          </select>
+          <button type="button" id="resetFilters">Reset</button>
+        </div>
+      </div>
+
+      <div class="cat-workspace">
+        <aside class="cat-sidebar" id="catSidebar" aria-label="Subcategories"></aside>
+        <div class="cat-main">
+          <div class="cat-grid" id="grid"></div>
+          <p id="empty" hidden>No matching products found in this view. Try another subcategory or clear your search.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Description at Bottom -->
+    <section class="cat-desc-box" id="catDescBox" aria-label="About this category">
+      <h2 id="catDescTitle">Buy Fresh Fruits and Vegetables Online</h2>
+      <p id="catDescText"></p>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <span class="foot-logo">Elora</span>
+      <p>Fresh groceries delivered in minutes across Kolkata. Handpicked produce, honest prices, zero fuss.</p>
+    </div>
+    <div>
+      <h4>Aisles</h4>
+      <a href="category.html?cat=produce">Vegetables &amp; Fruits</a>
+      <a href="category.html?cat=dairy">Dairy &amp; Eggs</a>
+      <a href="category.html?cat=bakery">Bakery</a>
+      <a href="category.html?cat=pantry">Pantry Staples</a>
+    </div>
+    <div>
+      <h4>Customer Care</h4>
+      <button type="button" data-modal="trackModal">Track Order</button>
+      <button type="button" data-modal="helpModal">Help &amp; FAQs</button>
+      <button type="button" data-modal="locModal">Delivery Areas</button>
+      <a href="index.html">Back to Home</a>
+    </div>
+    <div>
+      <h4>Visit Us</h4>
+      <p>18 Park Street, Kolkata</p>
+      <p>hello@eloragrocer.in</p>
+      <p>+91 98300 00123</p>
+    </div>
+    <p class="small">© 2026 Elora Grocer — Express 12-Minute Delivery</p>
+  </footer>
+</div>
+
+<!-- Cart Drawer -->
+<div class="shade" id="shade"></div>
+<aside class="drawer" aria-label="Shopping Basket">
+  <div class="drawer-head">
+    <div>
+      <h3>Your Basket</h3>
+      <small>12-min express delivery</small>
+    </div>
+    <button type="button" id="closeCart" aria-label="Close basket">&times;</button>
+  </div>
+  <div class="delivery-bar" id="note"></div>
+  <ul id="items"></ul>
+  <div class="drawer-foot">
+    <div class="coupon-box">
+      <div class="coupon-row">
+        <input type="text" id="couponInput" placeholder="Promo code (ELORA10 / FRESH50)" aria-label="Promo code">
+        <button type="button" id="applyCoupon">Apply</button>
+      </div>
+      <div class="coupon-chips">
+        <button type="button" class="chip" data-code="ELORA10">ELORA10 (10% off)</button>
+        <button type="button" class="chip" data-code="FRESH50">FRESH50 (₹50 off ₹299+)</button>
+      </div>
+      <p class="coupon-msg" id="couponMsg"></p>
+    </div>
+
+    <div class="bill-rows">
+      <div><span>Subtotal</span><span id="subtotal">₹0</span></div>
+      <div><span>Delivery fee</span><span id="deliveryFee">₹0</span></div>
+      <div id="discountRow" hidden><span>Promo discount</span><span id="discountAmt" class="save-txt">−₹0</span></div>
+    </div>
+    <div class="total"><span>Grand Total</span><span id="total">₹0</span></div>
+    <p class="savings-pill" id="savingsNote" hidden></p>
+    <button type="button" class="btn" id="checkout">Proceed to Checkout →</button>
+  </div>
+</aside>
+
+<!-- Product Detail Modal -->
+<div class="modal-backdrop" id="productModal" hidden>
+  <div class="modal-card modal-product" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close product details">&times;</button>
+    <div class="pm-layout">
+      <div class="pm-media">
+        <span class="off" id="pmOff"></span>
+        <img id="pmImg" src="images/fallback.svg" alt="">
+      </div>
+      <div class="pm-info">
+        <span class="pm-brand" id="pmBrand"></span>
+        <h3 id="pmTitle"></h3>
+        <p class="pm-meta" id="pmMeta"></p>
+        <div class="pm-price">
+          <strong id="pmPrice"></strong>
+          <s id="pmOld"></s>
+        </div>
+        <ul class="pm-highlights">
+          <li>Handpicked &amp; quality-checked before dispatch</li>
+          <li>12-minute express delivery across Kolkata</li>
+          <li>Easy doorstep replacement if not fresh</li>
+        </ul>
+        <div class="pm-actions" id="pmActions"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Checkout Preview Modal -->
+<div class="modal-backdrop" id="checkoutModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close checkout">&times;</button>
+    <h3 id="coTitle">Express Checkout Preview</h3>
+    <p class="demo-notice">Demo UI Preview: No real payment or live order dispatch occurs in Phase 1.</p>
+    <form id="checkoutForm" class="modal-form">
+      <div class="form-grid">
+        <label>Full Name<input type="text" id="coName" required placeholder="Aarav Sen"></label>
+        <label>Phone Number<input type="tel" id="coPhone" required pattern="[0-9]{10}" placeholder="9830012345"></label>
+      </div>
+      <label>Delivery Address<input type="text" id="coAddress" required placeholder="Flat 4B, Park Street, Kolkata 700016"></label>
+      <div class="form-grid">
+        <label>Delivery Slot
+          <select id="coSlot">
+            <option>Express (12–15 mins)</option>
+            <option>Today, 6:00 PM – 7:00 PM</option>
+            <option>Tomorrow, 7:00 AM – 8:00 AM</option>
+          </select>
+        </label>
+        <label>Payment Method
+          <select id="coPay">
+            <option>UPI (GPay / PhonePe)</option>
+            <option>Credit / Debit Card</option>
+            <option>Cash on Delivery</option>
+          </select>
+        </label>
+      </div>
+      <div class="co-summary" id="coSummary"></div>
+      <button type="submit" class="btn">Confirm Demo Order</button>
+    </form>
+  </div>
+</div>
+
+<!-- Location Selector Modal -->
+<div class="modal-backdrop" id="locModal" hidden>
+  <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="locTitle">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close location modal">&times;</button>
+    <h3 id="locTitle">Select Delivery Area</h3>
+    <p class="modal-sub">Choose your Kolkata neighbourhood for accurate 12-minute ETA.</p>
+    <form id="locForm" class="modal-form">
+      <label>Neighbourhood / Pincode
+        <select id="locSelect">
+          <option value="Kolkata, 700001">Park Street / Esplanade, 700001</option>
+          <option value="Salt Lake, 700091">Salt Lake Sector V, 700091</option>
+          <option value="Ballygunge, 700019">Ballygunge, 700019</option>
+          <option value="New Town, 700156">New Town Action Area I, 700156</option>
+          <option value="Alipore, 700027">Alipore, 700027</option>
+        </select>
+      </label>
+      <button type="submit" class="btn">Update Location</button>
+    </form>
+  </div>
+</div>
+
+<!-- Auth Modal -->
+<div class="modal-backdrop" id="authModal" hidden>
+  <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close login modal">&times;</button>
+    <h3 id="authTitle">Login or Sign Up</h3>
+    <p class="demo-notice">Demo Auth UI: Account verification connects when backend APIs launch in Phase 2.</p>
+    <form id="authForm" class="modal-form">
+      <label>Mobile Number or Email<input type="text" required placeholder="98300 00123 or you@example.com"></label>
+      <button type="submit" class="btn">Continue</button>
+    </form>
+  </div>
+</div>
+
+<!-- Track Order Modal -->
+<div class="modal-backdrop" id="trackModal" hidden>
+  <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="trackTitle">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close order tracker">&times;</button>
+    <h3 id="trackTitle">Track Your Order</h3>
+    <p class="modal-sub">Recent demo orders placed in this browser appear below.</p>
+    <div id="lastOrderBox" class="track-box"></div>
+  </div>
+</div>
+
+<!-- Help Modal -->
+<div class="modal-backdrop" id="helpModal" hidden>
+  <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close help">&times;</button>
+    <h3 id="helpTitle">Help &amp; FAQs</h3>
+    <div class="faq-list">
+      <details open>
+        <summary>How fast is delivery?</summary>
+        <p>Express orders across Kolkata are delivered in 12–15 minutes from your nearest Elora dark store.</p>
+      </details>
+      <details>
+        <summary>What is the free delivery threshold?</summary>
+        <p>Orders of ₹499 or more qualify for free delivery. Smaller orders carry a ₹25 delivery fee.</p>
+      </details>
+      <details>
+        <summary>Which promo codes work right now?</summary>
+        <p>Try <b>ELORA10</b> for 10% off (up to ₹100) or <b>FRESH50</b> for ₹50 off orders ₹299+.</p>
+      </details>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="api.js"></script>
+<script src="store.js"></script>
+<script src="category.js"></script>
+</body>
+</html>
